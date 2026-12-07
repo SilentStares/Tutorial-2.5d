@@ -1,0 +1,127 @@
+[gd_scene format=3 uid="uid://cqgp2p1rfsk41"]
+
+[ext_resource type="Texture2D" uid="uid://bb4oswkkrbllv" path="res://bunnove 2.png" id="1_xn7fn"]
+[ext_resource type="Texture2D" uid="uid://eml35m6y4y6h" path="res://bunnove.png" id="2_38r14"]
+[ext_resource type="Texture2D" uid="uid://cccy2cmyvllqt" path="res://Ciero pretty boy.png" id="3_6aw1j"]
+[ext_resource type="Script" uid="uid://bdu2fdohmfiwx" path="res://animated_sprite_3d.gd" id="3_xn7fn"]
+[ext_resource type="Script" uid="uid://o643ecojphpg" path="res://csg_box_3d_2.gd" id="4_xn7fn"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_38r14"]
+sky_top_color = Color(0.93191963, 0.35739776, 7.70092e-07, 1)
+sky_horizon_color = Color(0.8214783, 0.9068384, 0.93074316, 1)
+ground_bottom_color = Color(0.1997993, 0.30738747, 0.13791698, 1)
+ground_horizon_color = Color(0.8214783, 0.9068384, 0.93074316, 1)
+energy_multiplier = 1.2
+
+[sub_resource type="Sky" id="Sky_6aw1j"]
+sky_material = SubResource("ProceduralSkyMaterial_38r14")
+
+[sub_resource type="Environment" id="Environment_r3uum"]
+background_mode = 2
+sky = SubResource("Sky_6aw1j")
+ssao_enabled = true
+ssil_enabled = true
+ssil_radius = 5.66
+ssil_intensity = 8.34
+glow_enabled = true
+glow_intensity = 0.92
+glow_bloom = 0.22
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_420qr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_xn7fn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_38r14")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_skjs8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_420qr"]
+albedo_color = Color(1, 0.39015687, 0.40615305, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_66aaw"]
+
+[node name="Node3D" type="Node3D" unique_id=1788673714]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=864650279]
+environment = SubResource("Environment_r3uum")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1112478907]
+transform = Transform3D(-0.17097992, 0.9844952, -0.039182425, -0.81308746, -0.11852728, 0.5699474, 0.5564662, 0.12930825, 0.82074654, 0, 0, 0)
+light_color = Color(1, 1, 0.7490196, 1)
+shadow_enabled = true
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=978060461]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7262824, 0.3430335, 0)
+billboard = 2
+shaded = true
+alpha_cut = 2
+texture_filter = 2
+sprite_frames = SubResource("SpriteFrames_420qr")
+frame_progress = 0.07181624
+script = ExtResource("3_xn7fn")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=1133597872]
+transform = Transform3D(-0.055092037, 0.0017466063, 0.09497921, 0, 0.05254776, -0.31518903, -0.0055414564, -0.017364405, -0.9442641, 0, 0.8619193, 0)
+script = ExtResource("4_xn7fn")
+Billboard = true
+
+[node name="Sprite3D" type="Sprite3D" parent="Node3D" unique_id=28180055]
+transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1, 0, 0, 0)
+shaded = true
+alpha_cut = 2
+texture = ExtResource("3_6aw1j")
+
+[node name="Sprite3D3" type="Sprite3D" parent="Node3D/Sprite3D" unique_id=1118771091]
+transform = Transform3D(1.0000001, -1.8626451e-09, 0, 0, 1.0000001, 4.7683716e-07, -4.656613e-10, 0, 1, 7.5993633, -0.18562222, -0.25015825)
+shaded = true
+alpha_cut = 2
+texture = ExtResource("3_6aw1j")
+
+[node name="Sprite3D2" type="Sprite3D" parent="Node3D/Sprite3D" unique_id=1656761153]
+transform = Transform3D(1.0000001, -7.450581e-09, -4.7683716e-07, -7.450581e-09, 1.0000001, -4.7683716e-07, 0, 0, 1, -10.472221, 2.9721594, 0.030222774)
+shaded = true
+alpha_cut = 2
+texture = ExtResource("3_6aw1j")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=727816981]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.027483523, 0)
+size = Vector3(12.4921875, 0.023925781, 6)
+
+[node name="CSGBox3D2" type="Node3D" parent="." unique_id=2142193364]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.9999998, 0, 0, 0, 0.99999994, -2.5592337, -0.06802754, -0.40340102)
+script = ExtResource("4_xn7fn")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="CSGBox3D2" unique_id=262176193]
+transform = Transform3D(0.9867587, 0.13297543, 0.15915132, -0.082808375, 4.000783, 0.32855797, -0.13946256, -1.4346763, 0.9309783, 0.0047392845, 0.74764156, -0.25666398)
+radius = 0.2
+radial_segments = 4
+rings = 7
+material = SubResource("StandardMaterial3D_skjs8")
+
+[node name="CSGSphere3D4" type="CSGSphere3D" parent="CSGBox3D2" unique_id=477569520]
+transform = Transform3D(0.027580706, 0.023597706, -0.65858614, 0.09644101, 0.709973, 0.040697522, 0.27149478, -0.25459546, 0.052448, -0.50231814, 1.5904475, -0.5694689)
+material = SubResource("StandardMaterial3D_420qr")
+
+[node name="CSGSphere3D5" type="CSGSphere3D" parent="CSGBox3D2" unique_id=1179177609]
+transform = Transform3D(0.027580708, 0.023597702, -0.6585861, 0.09644098, 0.709973, 0.04069751, 0.27149472, -0.25459546, 0.052447993, 0.39649773, 1.5696263, -0.5442234)
+material = SubResource("StandardMaterial3D_420qr")
+
+[node name="CSGSphere3D2" type="CSGSphere3D" parent="CSGBox3D2" unique_id=1891042060]
+transform = Transform3D(1.3279989, 0.017340356, 0.20578471, -0.11144511, 0.52171236, 0.42482936, -0.18769157, -0.18708548, 1.2037663, -0.012912273, 1.242661, -0.4112438)
+radius = 0.64612895
+material = SubResource("StandardMaterial3D_66aaw")
+
+[node name="CSGSphere3D3" type="CSGSphere3D" parent="CSGBox3D2" unique_id=1431625058]
+transform = Transform3D(1.3279986, 0.017340355, 0.20961937, -0.111445114, 0.5217124, 0.43274587, -0.18769158, -0.1870855, 1.226198, -0.012037039, 1.268987, -0.4206844)
+radius = 0.64508945
+material = SubResource("StandardMaterial3D_420qr")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=574121929]
